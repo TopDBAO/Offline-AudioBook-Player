@@ -44,8 +44,9 @@ export interface ParsedPdf {
 export async function extractPdf(file: File, onProgress: (page: number, total: number) => void): Promise<ParsedPdf> {
   const objectUrl = URL.createObjectURL(file);
   let pdf: pdfjs.PDFDocumentProxy | undefined;
+  let task: pdfjs.PDFDocumentLoadingTask | undefined;
   try {
-    const task = pdfjs.getDocument({ url: objectUrl, useSystemFonts: true, isEvalSupported: false });
+    task = pdfjs.getDocument({ url: objectUrl, useSystemFonts: true });
     pdf = await task.promise;
     const metadata = await pdf.getMetadata().catch(() => null);
     const info = metadata?.info as { Title?: string; Author?: string } | undefined;
@@ -72,7 +73,7 @@ export async function extractPdf(file: File, onProgress: (page: number, total: n
       totalSegments
     };
   } finally {
-    await pdf?.destroy().catch(() => undefined);
+    await task?.destroy().catch(() => undefined);
     URL.revokeObjectURL(objectUrl);
   }
 }
