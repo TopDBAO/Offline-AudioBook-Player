@@ -52,13 +52,7 @@
         showPageVoiceStartupError(reason && (reason.stack || reason.message) || String(reason || 'Unhandled startup promise rejection'));
       });
     </script>
-    <style>
-      #startup-fallback { min-height: 100vh; box-sizing: border-box; display: grid; place-items: center; padding: 28px; background: #101113; color: #f1f0ed; font: 15px/1.6 system-ui, sans-serif; text-align: center; }
-      #startup-fallback > div { max-width: 420px; }
-      #startup-fallback h1 { margin: 0 0 10px; font-size: 28px; }
-      #startup-fallback p { color: #a9adb4; }
-      #startup-fallback button { padding: 11px 18px; border: 0; border-radius: 9px; background: #d6b98c; color: #171717; font-weight: 700; }
-    </style>
+    <style>#startup-fallback{box-sizing:border-box;color:#f1f0ed;text-align:center;background:#101113;place-items:center;min-height:100vh;padding:28px;font:15px/1.6 system-ui,sans-serif;display:grid}#startup-fallback>div{max-width:420px}#startup-fallback h1{margin:0 0 10px;font-size:28px}#startup-fallback p{color:#a9adb4}#startup-fallback button{color:#171717;background:#d6b98c;border:0;border-radius:9px;padding:11px 18px;font-weight:700}</style>
     <script>
       window.setTimeout(function () {
         var root = document.getElementById('root');
@@ -68,10 +62,11 @@
         }
       }, 12000);
     </script>
-  </head>
+    <script type="module" crossorigin src="./assets/index-De-UOmJu.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-k0jDZgV-.css">
+  <link rel="manifest" href="./manifest.webmanifest"><script id="vite-plugin-pwa:register-sw" src="./registerSW.js"></script></head>
   <body>
     <div id="startup-fallback"><div><h1>PageVoice</h1><p>Loading your private audiobook library…</p></div></div>
     <div id="root"></div>
-    <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>
