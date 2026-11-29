@@ -53,14 +53,13 @@ npm run preview
 
 ## Publish with GitHub Pages
 
-1. Create a new GitHub repository named `pagevoice` (or another name).
-2. Upload the contents of this folder to the repository's `main` branch.
-3. Open **Settings → Pages** in the repository.
-4. Under the build/deployment source, choose **GitHub Actions**.
-5. The included workflow builds the app and deploys `dist/` whenever you push to `main`.
-6. Wait for the first Actions deployment to finish, then open the Pages URL.
+This project is connected to **[TopDBAO/Offline-AudioBook-Player](https://github.com/TopDBAO/Offline-AudioBook-Player)**. The included GitHub Actions workflow restores the source files, installs dependencies, builds the PWA, and deploys it to GitHub Pages on pushes to `main`.
 
-The Vite build uses relative asset paths for GitHub project pages (`https://username.github.io/pagevoice/`).
+After the first successful **Build and deploy PageVoice** run, open:
+
+**https://topdbao.github.io/Offline-AudioBook-Player/**
+
+The workflow configures GitHub Pages automatically where repository permissions allow it. You can inspect deployment status in the repository's **Actions** tab. The Vite build uses relative asset paths so it works from the repository's project-page URL.
 
 ## Install on mobile
 
