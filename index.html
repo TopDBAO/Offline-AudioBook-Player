@@ -8,6 +8,50 @@
     <link rel="icon" type="image/png" href="./icons/pagevoice-192.png" />
     <link rel="apple-touch-icon" href="./icons/pagevoice-192.png" />
     <title>PageVoice — Your offline audiobook library</title>
+    <!-- PDF.js 6 uses Promise.withResolvers; polyfill it for older Android Chrome/WebView builds. -->
+    <script>
+      if (typeof Promise.withResolvers !== 'function') {
+        Promise.withResolvers = function () {
+          var resolvePromise;
+          var rejectPromise;
+          var promise = new this(function (resolve, reject) {
+            resolvePromise = resolve;
+            rejectPromise = reject;
+          });
+          return { promise: promise, resolve: resolvePromise, reject: rejectPromise };
+        };
+      }
+
+      function showPageVoiceStartupError(message) {
+        var root = document.getElementById('root');
+        var fallback = document.getElementById('startup-fallback');
+        if (!fallback || (root && root.hasChildNodes())) return;
+        var box = document.createElement('div');
+        var heading = document.createElement('h1');
+        var detail = document.createElement('p');
+        var diagnostic = document.createElement('pre');
+        var button = document.createElement('button');
+        heading.textContent = 'PageVoice could not start';
+        detail.textContent = 'The app could not finish loading on this browser. Please send the error details below.';
+        diagnostic.textContent = message || 'Unknown startup error';
+        diagnostic.style.cssText = 'white-space:pre-wrap;overflow-wrap:anywhere;color:#d6b98c;font-size:11px;text-align:left;max-width:100%;';
+        button.textContent = 'Reload PageVoice';
+        button.onclick = function () { location.reload(); };
+        box.appendChild(heading);
+        box.appendChild(detail);
+        box.appendChild(diagnostic);
+        box.appendChild(button);
+        fallback.replaceChildren(box);
+      }
+      window.addEventListener('error', function (event) {
+        var message = event.message || (event.target && event.target.src ? 'Could not load: ' + event.target.src : 'A JavaScript file failed to load.');
+        showPageVoiceStartupError(message + (event.filename ? '\\n' + event.filename + ':' + event.lineno : ''));
+      }, true);
+      window.addEventListener('unhandledrejection', function (event) {
+        var reason = event.reason;
+        showPageVoiceStartupError(reason && (reason.stack || reason.message) || String(reason || 'Unhandled startup promise rejection'));
+      });
+    </script>
     <style>
       #startup-fallback { min-height: 100vh; box-sizing: border-box; display: grid; place-items: center; padding: 28px; background: #101113; color: #f1f0ed; font: 15px/1.6 system-ui, sans-serif; text-align: center; }
       #startup-fallback > div { max-width: 420px; }
