@@ -53,6 +53,30 @@ jobs:
       - name: Build app
         run: npm run build
 
+      - name: Mirror production build for branch-based Pages fallback
+        shell: bash
+        run: |
+          # GitHub Pages is currently also configured for legacy branch publishing.
+          # Mirror Vite's built output at the repository root so that either Pages
+          # publisher serves the same production bundle, never raw /src/*.tsx files.
+          rm -rf assets icons
+          cp -R dist/assets ./assets
+          cp -R dist/icons ./icons
+          cp dist/index.html index.html
+          cp dist/manifest.webmanifest .
+          cp dist/sw.js .
+          cp dist/registerSW.js .
+          cp dist/workbox-*.js .
+          touch .nojekyll
+
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add index.html assets icons manifest.webmanifest sw.js registerSW.js workbox-*.js .nojekyll
+          if ! git diff --cached --quiet; then
+            git commit -m "Publish built PageVoice assets [skip ci]"
+            git push origin HEAD:main
+          fi
+
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
         with:
