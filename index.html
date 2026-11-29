@@ -8,8 +8,25 @@
     <link rel="icon" type="image/png" href="./icons/pagevoice-192.png" />
     <link rel="apple-touch-icon" href="./icons/pagevoice-192.png" />
     <title>PageVoice — Your offline audiobook library</title>
+    <style>
+      #startup-fallback { min-height: 100vh; box-sizing: border-box; display: grid; place-items: center; padding: 28px; background: #101113; color: #f1f0ed; font: 15px/1.6 system-ui, sans-serif; text-align: center; }
+      #startup-fallback > div { max-width: 420px; }
+      #startup-fallback h1 { margin: 0 0 10px; font-size: 28px; }
+      #startup-fallback p { color: #a9adb4; }
+      #startup-fallback button { padding: 11px 18px; border: 0; border-radius: 9px; background: #d6b98c; color: #171717; font-weight: 700; }
+    </style>
+    <script>
+      window.setTimeout(function () {
+        var root = document.getElementById('root');
+        var fallback = document.getElementById('startup-fallback');
+        if (root && !root.hasChildNodes() && fallback) {
+          fallback.innerHTML = '<div><h1>PageVoice could not start</h1><p>The app files did not finish loading. Check your connection, then reload. If this is a home-screen install, clear the saved site data in Chrome and open the website again.</p><button type="button" onclick="location.reload()">Reload PageVoice</button></div>';
+        }
+      }, 12000);
+    </script>
   </head>
   <body>
+    <div id="startup-fallback"><div><h1>PageVoice</h1><p>Loading your private audiobook library…</p></div></div>
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
