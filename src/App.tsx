@@ -131,6 +131,10 @@ export default function App() {
   const pagesRef = useRef<PageRecord[]>([]);
   const [currentSentence, setCurrentSentence] = useState('');
 
+  useEffect(() => {
+    document.getElementById('startup-fallback')?.remove();
+  }, []);
+
   const notify = useCallback((message: string) => {
     setToast(message);
     window.setTimeout(() => setToast(''), 3400);
