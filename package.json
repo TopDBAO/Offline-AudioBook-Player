@@ -4,8 +4,8 @@
   "version": "0.1.0",
   "type": "module",
   "scripts": {
-    "dev": "vite --host 0.0.0.0",
-    "build": "tsc -b && vite build",
+    "dev": "node -e \"require('node:fs').copyFileSync('index.template.html','index.html')\" && vite --host 0.0.0.0",
+    "build": "node -e \"require('node:fs').copyFileSync('index.template.html','index.html')\" && tsc -b && vite build",
     "preview": "vite preview --host 0.0.0.0"
   },
   "dependencies": {
